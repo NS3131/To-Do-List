@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>To do list</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" role="application" aria-label="Lux Sticky Notes Todo">
+    <div class="header">
+      <h1 class="title">📝 To do list</h1>
+      <div class="summary" id="summary-text">0 remaining</div>
+    </div>
+
+    <form id="todo-form" autocomplete="off" aria-label="Add a new task">
+      <input id="todo-input" type="text" placeholder="Add a luxurious task…" required aria-label="Task name"/>
+      <button class="btn" type="submit" aria-label="Add task">Add</button>
+    </form>
+
+    <div class="toolbar" aria-label="Filters and tools">
+      <div class="filters" role="tablist" aria-label="Task filters">
+        <button class="filter-btn" role="tab" id="filter-all"       data-filter="all"       aria-pressed="true">All (<span id="count-all">0</span>)</button>
+        <button class="filter-btn" role="tab" id="filter-active"    data-filter="active"    aria-pressed="false">Active (<span id="count-active">0</span>)</button>
+        <button class="filter-btn" role="tab" id="filter-completed" data-filter="completed" aria-pressed="false">Completed (<span id="count-completed">0</span>)</button>
+      </div>
+      <div class="tool-buttons">
+        <button id="theme-toggle" class="tbtn" type="button" aria-pressed="false">🌙 Dark Mode</button>
+        <button id="clear-completed" class="tbtn" type="button" disabled>🧹 Clear Completed</button>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section id="section-active">
+      <h2>📝 To-Do</h2>
+      <ul id="todo-list"></ul>
+    </section>
+
+    <section id="section-completed">
+      <h2>✅ Done</h2>
+      <ul id="done-list"></ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
